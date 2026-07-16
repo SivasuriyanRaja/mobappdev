@@ -5,26 +5,42 @@ import { BlurView } from 'expo-blur';
 import Animated, { useAnimatedStyle, withSpring, useSharedValue, useEffect } from 'react-native-reanimated';
 
 function TabBarIcon({ name, focused, label }: { name: string, focused: boolean, label: string }) {
-  const scale = useSharedValue(focused ? 1.2 : 1);
+  const width = useSharedValue(focused ? 110 : 50);
+  const opacity = useSharedValue(focused ? 1 : 0);
 
   React.useEffect(() => {
-    scale.value = withSpring(focused ? 1.2 : 1);
+    width.value = withSpring(focused ? 110 : 50, { damping: 14, stiffness: 150 });
+    opacity.value = withSpring(focused ? 1 : 0, { damping: 14, stiffness: 150 });
   }, [focused]);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
+  const containerStyle = useAnimatedStyle(() => ({
+    width: width.value,
+    backgroundColor: focused ? 'rgba(94, 92, 230, 0.15)' : 'transparent',
+    borderColor: focused ? 'rgba(94, 92, 230, 0.3)' : 'transparent',
+    borderWidth: 1,
+  }));
+
+  const textStyle = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ scale: opacity.value }],
+    marginLeft: focused ? 6 : 0,
+    display: opacity.value === 0 ? 'none' : 'flex'
   }));
 
   return (
-    <View className="items-center justify-center pt-2">
-      <Animated.Text style={animatedStyle} className="text-2xl mb-1">{name}</Animated.Text>
-      <Text className={`text-xs ${focused ? 'text-brand-primary font-bold' : 'text-snow-muted'}`}>
+    <Animated.View 
+      style={containerStyle} 
+      className="flex-row items-center justify-center h-12 rounded-full mt-2"
+    >
+      <Text className={`text-xl ${!focused && 'opacity-60'}`}>{name}</Text>
+      <Animated.Text 
+        style={textStyle} 
+        className="text-brand-primary font-bold text-xs"
+        numberOfLines={1}
+      >
         {label}
-      </Text>
-      {focused && (
-        <View className="w-1 h-1 rounded-full bg-brand-primary mt-1 absolute -bottom-3" />
-      )}
-    </View>
+      </Animated.Text>
+    </Animated.View>
   );
 }
 
@@ -36,16 +52,16 @@ export default function TabLayout() {
         tabBarStyle: {
           position: 'absolute',
           bottom: Platform.OS === 'ios' ? 24 : 16,
-          left: 24,
-          right: 24,
+          left: 20,
+          right: 20,
           elevation: 0,
           backgroundColor: 'transparent',
           borderTopWidth: 0,
-          height: 70,
+          height: 72,
         },
         tabBarBackground: () => (
-          <View className="flex-1 overflow-hidden rounded-3xl border border-glass-border bg-glass-light shadow-lg">
-            <BlurView intensity={30} tint="dark" style={{ flex: 1 }} />
+          <View className="flex-1 overflow-hidden rounded-[36px] border border-glass-border bg-midnight-light/80 shadow-2xl">
+            <BlurView intensity={50} tint="dark" style={{ flex: 1 }} />
           </View>
         ),
         tabBarShowLabel: false,
