@@ -44,7 +44,7 @@ export default function RegisterScreen() {
         }
       }
     } catch (error: any) {
-      setErrorMsg(error.response?.data?.error || 'Registration failed');
+      setErrorMsg(error.response?.data?.error || error.message || 'Registration failed');
     } finally {
       setIsLoading(false);
     }
