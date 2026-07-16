@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, Platform } from 'react-native';
 import { Tabs } from 'expo-router';
 import { BlurView } from 'expo-blur';
-import Animated, { useAnimatedStyle, withSpring, useSharedValue, useEffect } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withSpring, useSharedValue } from 'react-native-reanimated';
 
 function TabBarIcon({ name, focused, label }: { name: string, focused: boolean, label: string }) {
   const width = useSharedValue(focused ? 110 : 50);
