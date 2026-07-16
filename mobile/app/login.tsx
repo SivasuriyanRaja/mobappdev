@@ -29,7 +29,11 @@ export default function LoginScreen() {
       const response = await api.post('/auth/login', { email, password });
       if (response.data.success) {
         setAuth(response.data.user, response.data.token);
-        router.replace('/(tabs)');
+        if (response.data.user.role === 'HR') {
+          router.replace('/hr-dashboard');
+        } else {
+          router.replace('/(tabs)');
+        }
       }
     } catch (error: any) {
       setErrorMsg(error.response?.data?.error || 'Invalid credentials');

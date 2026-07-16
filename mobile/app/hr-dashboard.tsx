@@ -5,6 +5,8 @@ import { api } from '../services/api';
 import { GlassCard } from '../components/ui/GlassCard';
 import { AnimatedButton } from '../components/ui/AnimatedButton';
 import Animated, { FadeInUp } from 'react-native-reanimated';
+import { useRouter } from 'expo-router';
+import { useAuthStore } from '../store/authStore';
 
 export default function HRDashboardScreen() {
   const { data, isLoading } = useQuery({
@@ -14,6 +16,9 @@ export default function HRDashboardScreen() {
       return response.data.data;
     }
   });
+
+  const router = useRouter();
+  const logout = useAuthStore((state) => state.logout);
   return (
     <ScrollView className="flex-1 bg-midnight" contentContainerStyle={{ paddingBottom: 100 }}>
       <View className="px-6 pt-16">
@@ -69,6 +74,16 @@ export default function HRDashboardScreen() {
           )}
 
         </Animated.View>
+
+        <AnimatedButton 
+          title="Log Out" 
+          variant="outline" 
+          className="mt-6 mb-8 border-brand-accent"
+          onPress={() => {
+            logout();
+            router.replace('/login');
+          }}
+        />
 
       </View>
     </ScrollView>

@@ -59,7 +59,7 @@ export default function JobSeekerDashboard() {
                 </View>
               ))}
             </View>
-            <AnimatedButton title="Apply Now" className="py-3" onPress={() => router.push('/jobs/1')} />
+            <AnimatedButton title="Apply Now" className="py-3" onPress={() => router.push('/jobs')} />
           </GlassCard>
           
           <GlassCard className="mb-4 p-5">
@@ -79,7 +79,7 @@ export default function JobSeekerDashboard() {
                 </View>
               ))}
             </View>
-            <AnimatedButton title="Apply Now" variant="secondary" className="py-3" />
+            <AnimatedButton title="Apply Now" variant="secondary" className="py-3" onPress={() => router.push('/jobs')} />
           </GlassCard>
 
         </Animated.View>

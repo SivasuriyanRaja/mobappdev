@@ -37,8 +37,11 @@ export default function RegisterScreen() {
       
       if (response.data.success) {
         setAuth(response.data.user, response.data.token);
-        // Navigate to OTP in real world, skipping for demo
-        router.replace('/(tabs)');
+        if (response.data.user.role === 'HR') {
+          router.replace('/hr-dashboard');
+        } else {
+          router.replace('/(tabs)');
+        }
       }
     } catch (error: any) {
       setErrorMsg(error.response?.data?.error || 'Registration failed');
