@@ -2,11 +2,18 @@ import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
 // Dynamically determine local API URL based on platform/emulator
 let API_URL = 'http://localhost:5001/api';
-if (Platform.OS === 'android') {
-  // 10.0.2.2 is the special alias to your host loopback interface in Android Emulator
+
+const hostUri = Constants.expoConfig?.hostUri;
+if (hostUri) {
+  // Extracts the IP address of your computer running the Expo server
+  const ipAddress = hostUri.split(':')[0];
+  API_URL = `http://${ipAddress}:5001/api`;
+} else if (Platform.OS === 'android') {
+  // Fallback for standard Android Emulator
   API_URL = 'http://10.0.2.2:5001/api';
 }
 
