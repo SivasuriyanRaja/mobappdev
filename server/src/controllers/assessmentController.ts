@@ -1,8 +1,25 @@
 import { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { AuthRequest } from '../middlewares/authMiddleware';
+import { generateQuestionsWithAI } from '../services/aiService';
 
 const prisma = new PrismaClient();
+
+// @desc    Generate assessment questions (AI with fallback mock data)
+// @route   POST /api/assessment/generate
+// @access  Public (for now, can add auth later)
+export const generateAssessment = async (req: Request, res: Response) => {
+  try {
+    const { jobTitle = 'Software Engineer', skills = ['React'], type = 'MCQ' } = req.body;
+
+    const questions = await generateQuestionsWithAI(jobTitle, skills, type);
+
+    res.status(200).json({ success: true, data: questions });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, error: 'Failed to generate assessment' });
+  }
+};
 
 // @desc    Submit an Assessment Attempt (with Integrity logs)
 // @route   POST /api/assessment/submit

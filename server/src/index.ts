@@ -1,3 +1,4 @@
+import './config/env';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -7,6 +8,7 @@ import aiRoutes from './routes/aiRoutes';
 import profileRoutes from './routes/profileRoutes';
 import hrRoutes from './routes/hrRoutes';
 import assessmentRoutes from './routes/assessmentRoutes';
+
 
 dotenv.config();
 
