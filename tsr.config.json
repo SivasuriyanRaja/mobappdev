@@ -1,0 +1,5 @@
+{
+  "routesDirectory": "./src/router/routes",
+  "generatedRouteTree": "./src/router/routeTree.gen.ts",
+  "quoteStyle": "single"
+}

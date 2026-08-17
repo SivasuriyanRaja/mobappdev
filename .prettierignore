@@ -1,0 +1,6 @@
+dist
+node_modules
+.tanstack
+routeTree.gen.ts
+coverage
+*.min.js
